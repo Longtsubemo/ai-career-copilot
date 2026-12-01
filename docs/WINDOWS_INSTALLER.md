@@ -189,9 +189,21 @@ Stage 4B installer built before the uninstall-hook fix:
   that build's files under Program Files; the uninstaller removes only files it
   installed.
 
-Still unverified: an installer rebuilt with the hook fix, the interactive
-wizard, upgrade, repair and reinstall over existing data, and any clean Windows
-machine.
+A follow-up run on the same host used an installer rebuilt from current source
+with the hook fix (backend package and installer rebuilt with the pinned
+toolchain; no prior installation or data directory):
+
+- Silent install (`/S`, administrator approval) completed in about 10 seconds
+  and registered the app under Program Files.
+- `tools/headless_tauri_smoke.mjs` passed in `fresh` mode. Close mode shut down
+  the app, backend and PostgreSQL; `relaunch` mode restored the synthetic
+  profile.
+- Silent uninstall with the app running needed no execution-policy workaround:
+  the hook closed the app, backend and PostgreSQL, and registration and program
+  files were removed. The data directory and Visual C++ runtime were kept.
+
+Still unverified: the interactive wizard, upgrade, repair and reinstall over
+existing data, and any clean Windows machine.
 
 ## Licenses and distribution review
 
