@@ -1,0 +1,22 @@
+{
+  "name": "career-copilot-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:migrate:local": "wrangler d1 migrations apply copilot --local",
+    "db:migrate:remote": "wrangler d1 migrations apply copilot --remote",
+    "dev": "wrangler dev --port 8790 --test-scheduled",
+    "fake-gemini": "node scripts/fake-gemini.mjs",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/html.test.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.174.0"
+  }
+}

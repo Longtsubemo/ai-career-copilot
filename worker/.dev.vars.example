@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `npm run dev`. The Turnstile values are Cloudflare's published
+# always-pass test keys. For a fake Gemini (no key needed) run `npm run fake-gemini`
+# and keep GEMINI_API_BASE pointing at it; for real Gemini, delete that line and set your key.
+GEMINI_API_KEY=your-gemini-api-key
+GEMINI_API_BASE=http://localhost:8791
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

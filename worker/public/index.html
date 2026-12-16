@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Career Copilot: live demo</title>
+  <meta name="description" content="Match a resume to a real, current job posting and draft a grounded cover letter with Gemini.">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+</head>
+<body>
+  <header>
+    <h1>AI Career Copilot</h1>
+    <p class="muted">Pick a real, current job posting, paste a resume, and the Copilot's agents analyze the job, score the fit and draft a cover letter that only uses facts from the resume. These are the same prompts as the full app.</p>
+  </header>
+
+  <main>
+    <h2>1. Pick a job</h2>
+    <label for="job" class="small muted">Live postings from public Greenhouse and Lever job boards, refreshed through the day.</label>
+    <select id="job"><option>Loading jobs…</option></select>
+    <p id="job-link" class="small"></p>
+
+    <h2>2. Paste a resume</h2>
+    <div class="row">
+      <span class="small muted">Or use a sample:</span>
+      <button type="button" class="sample" data-sample="backend">Backend engineer</button>
+      <button type="button" class="sample" data-sample="data">Data analyst</button>
+    </div>
+    <label for="name">Your name (optional, for the letter's sign-off)</label>
+    <input id="name" type="text" maxlength="100" autocomplete="name">
+    <label for="resume">Resume text</label>
+    <textarea id="resume" maxlength="20000" placeholder="Paste plain text. It's sent to Gemini for this run and isn't stored."></textarea>
+
+    <h2>3. Run</h2>
+    <div id="turnstile"></div>
+    <div class="row">
+      <button id="run" disabled>Match and draft a cover letter</button>
+    </div>
+    <p id="status" class="muted" role="status" aria-live="polite"></p>
+
+    <section id="analysis" hidden>
+      <h2>Job analysis</h2>
+      <p id="a-summary"></p>
+      <p class="small muted">Required</p><div id="a-required" class="chips"></div>
+      <p class="small muted">Preferred</p><div id="a-preferred" class="chips miss"></div>
+    </section>
+
+    <section id="match" hidden>
+      <h2>Fit</h2>
+      <div class="row"><span id="m-score" class="score"></span><span id="m-verdict" class="tag"></span></div>
+      <p id="m-rationale"></p>
+      <p class="small muted">Matched skills</p><div id="m-matched" class="chips"></div>
+      <p class="small muted">Missing required skills</p><div id="m-missing" class="chips miss"></div>
+      <p class="small muted">Gaps</p><ul id="m-gaps"></ul>
+    </section>
+
+    <section id="letter" hidden>
+      <h2>Cover letter draft</h2>
+      <div class="card letter" id="l-content"></div>
+      <button type="button" id="copy">Copy</button>
+    </section>
+
+    <h2>About this demo</h2>
+    <ul class="small">
+      <li>The full app is a local desktop tool with 4 agents, a persistent agent runtime and PostgreSQL. This demo runs 3 of the agents (job analysis, matching and cover letter) on Cloudflare Workers with D1.</li>
+      <li>Each job's analysis is computed once and cached. Your resume is only used for your run.</li>
+      <li>Limited to a few runs per person per day to protect the AI quota.</li>
+    </ul>
+    <div class="actions"><a href="https://github.com/Longtsubemo/ai-career-copilot">Source on GitHub</a></div>
+  </main>
+  <footer>Hosted on Cloudflare Workers. AI by Google Gemini.</footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
