@@ -8,17 +8,17 @@
       "binding": "DB",
       "database_name": "copilot",
       // Replace with the id printed by `npx wrangler d1 create copilot` before deploying.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "a453255a-9fc1-48ef-a3df-fd3cd183995e",
       "migrations_dir": "migrations"
     }
   ],
   // Replace with the id printed by `npx wrangler kv namespace create LIMITS`.
-  "kv_namespaces": [{ "binding": "LIMITS", "id": "00000000000000000000000000000000" }],
+  "kv_namespaces": [{ "binding": "LIMITS", "id": "877d3894d4be4ca29b7486e4c3c3de51" }],
   "vars": {
     "GEMINI_MODEL": "gemini-3.8-flash",
     "GEMINI_API_BASE": "https://generativelanguage.googleapis.com",
     // Public site key from the Turnstile dashboard. The secret goes in `wrangler secret put TURNSTILE_SECRET_KEY`.
-    "TURNSTILE_SITE_KEY": "replace-with-your-site-key",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGyrb0WJk14C58H-",
     "RUNS_PER_IP_PER_DAY": "5",
     "RUNS_PER_DAY": "150"
   },
