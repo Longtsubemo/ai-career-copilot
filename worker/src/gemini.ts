@@ -6,7 +6,7 @@ export class GeminiError extends Error {}
 
 export interface GeminiConfig {
   apiKey: string;
-  model: string;
+  model: string; // one model, or a comma-separated fallback list
   apiBase: string; // https://generativelanguage.googleapis.com, or a local fake for tests
 }
 
@@ -34,30 +34,34 @@ export async function generateStructured<T extends z.ZodType>(
 ): Promise<z.infer<T>> {
   const jsonSchema = leanSchema(z.toJSONSchema(schema, { io: "input" }));
   let res!: Response;
-  // Gemini answers 503 ("high demand") and 429 in short bursts; retry twice before giving up.
-  for (const wait of [2_000, 5_000, 0]) {
-    try {
-      res = await fetch(`${config.apiBase}/v1beta/models/${config.model}:generateContent`, {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": config.apiKey },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: system }] },
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: "application/json", responseJsonSchema: jsonSchema },
-        }),
-        signal: AbortSignal.timeout(120_000),
-      });
-    } catch {
-      throw new GeminiError("The AI service could not be reached.");
+  const busy = () => res.status === 429 || res.status === 503;
+  // Gemini answers 503 ("high demand") in bursts, per model: retry once, then fall back to the next model.
+  for (const model of config.model.split(",").map((m) => m.trim())) {
+    for (const wait of [2_000, 0]) {
+      try {
+        res = await fetch(`${config.apiBase}/v1beta/models/${model}:generateContent`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": config.apiKey },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: system }] },
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: "application/json", responseJsonSchema: jsonSchema },
+          }),
+          signal: AbortSignal.timeout(120_000),
+        });
+      } catch {
+        throw new GeminiError("The AI service could not be reached.");
+      }
+      if (!busy() || !wait) break;
+      console.warn("gemini http", res.status, model, "retrying");
+      await new Promise((r) => setTimeout(r, wait));
     }
-    if (!(res.status === 429 || res.status === 503) || !wait) break;
-    console.warn("gemini http", res.status, "retrying");
-    await new Promise((r) => setTimeout(r, wait));
+    if (!busy()) break;
   }
   if (!res.ok) {
     // Log the status only: the body can echo request details.
     console.error("gemini http", res.status);
-    throw new GeminiError(res.status === 429 || res.status === 503 ? "The AI service is busy right now. Try again in a minute." : "The AI service returned an error.");
+    throw new GeminiError(busy() ? "The AI service is busy right now. Try again in a minute." : "The AI service returned an error.");
   }
   const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
   const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("");

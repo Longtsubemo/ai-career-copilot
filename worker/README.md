@@ -59,4 +59,8 @@ npm run deploy
 ```
 
 Jobs fill in during the first ~2 hours as the cron rotates through the boards.
-`GEMINI_MODEL` in `wrangler.jsonc` matches the backend's default; change it there if needed.
+`GEMINI_MODEL` in `wrangler.jsonc` is a fallback list. Gemini often answers 503 ("high demand") for
+one model while others are fine, so each call retries once and then moves to the next model. The order
+comes from a side-by-side run of all three steps: `gemini-3.5-flash-lite` was fastest (about 17 s for a
+whole run) with grounded output, `gemini-3.1-flash-lite` was slower and less tidy, and
+`gemini-3.8-flash` (the backend's default) is good but slow.
