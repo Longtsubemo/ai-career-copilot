@@ -58,6 +58,7 @@ function show(event) {
   } else if (event.type === "match") {
     const m = event.match;
     $("m-score").textContent = `${Math.round(m.score)}/100`;
+    $("m-bar").style.setProperty("--r", m.score / 100);
     $("m-verdict").textContent = m.verdict.replace("_", " ");
     $("m-rationale").textContent = m.rationale;
     chips($("m-matched"), m.matched_skills);
@@ -134,6 +135,7 @@ async function init() {
   const renderTurnstile = () => {
     widgetId = window.turnstile.render("#turnstile", {
       sitekey: config.turnstile_site_key,
+      theme: "light", // it sits on a light placard
       callback: (token) => { turnstileToken = token; updateButton(); },
       "expired-callback": () => { turnstileToken = null; updateButton(); },
     });
