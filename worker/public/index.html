@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Career Copilot: live demo</title>
+  <meta name="description" content="Match a resume to a real, current job posting and draft a grounded cover letter with Gemini.">
+  <meta name="theme-color" content="#22304a">
+  <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+</head>
+<body>
+  <header class="wall">
+    <p class="back"><a href="https://portfolio-ce1.pages.dev/#room-3">Back to the floor plan</a></p>
+    <h1>AI Career Copilot</h1>
+    <p class="statement">Match a resume to a real job, then draft the letter.</p>
+    <p class="intro">Pick a current job posting and paste a resume. The Copilot's agents analyze the job, score the fit and draft a cover letter that only uses facts from the resume. These are the same prompts as the full app.</p>
+  </header>
+
+  <main>
+    <div class="wall split">
+      <section class="placard" aria-labelledby="try">
+        <p class="exhibit-no"><span class="no">3.1</span><span class="status">On view</span></p>
+        <h2 id="try">Try it</h2>
+        <p class="subtitle">Pick a job, add a resume, press the button.</p>
+        <div class="fields">
+          <div class="field">
+            <label for="job">Job</label>
+            <select id="job"><option>Loading jobs…</option></select>
+            <p id="job-link" class="how"></p>
+            <p class="how">Live postings from public Greenhouse and Lever job boards, refreshed through the day.</p>
+          </div>
+          <div class="field">
+            <label for="resume">Resume text</label>
+            <textarea id="resume" maxlength="20000" placeholder="Paste plain text. It's sent to Gemini for this run and isn't stored."></textarea>
+            <div class="row">
+              <span class="how">Or use a sample:</span>
+              <button type="button" class="quiet sample" data-sample="backend">Backend engineer</button>
+              <button type="button" class="quiet sample" data-sample="data">Data analyst</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="name">Your name (optional)</label>
+            <input id="name" type="text" maxlength="100" autocomplete="name">
+            <p class="how">Used for the letter's sign-off.</p>
+          </div>
+          <div class="field">
+            <div id="turnstile"></div>
+            <button id="run" class="plaque" disabled>Match and draft a cover letter</button>
+            <p id="status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="wall-text" aria-labelledby="about">
+        <h2 id="about">About this demo</h2>
+        <dl>
+          <dt>Agents</dt>
+          <dd>The full app is a local desktop tool with 4 agents, a persistent agent runtime and PostgreSQL. This demo runs 3 of them (job analysis, matching and cover letter) on Cloudflare Workers with D1.</dd>
+          <dt>Your resume</dt>
+          <dd>Only used for your run. Each job's analysis is computed once and cached.</dd>
+          <dt>Limits</dt>
+          <dd>A few runs per person per day, to protect the AI quota.</dd>
+        </dl>
+        <p><a href="https://github.com/Longtsubemo/ai-career-copilot">Source on GitHub</a></p>
+      </aside>
+
+    <div class="results">
+      <section id="analysis" class="placard" aria-labelledby="h-analysis" hidden>
+        <p class="exhibit-no"><span class="no">3.2</span></p>
+        <h2 id="h-analysis">Job analysis</h2>
+        <p id="a-summary"></p>
+        <dl class="fields">
+          <div class="field"><dt>Required</dt><dd id="a-required" class="terms"></dd></div>
+          <div class="field"><dt>Preferred</dt><dd id="a-preferred" class="terms"></dd></div>
+        </dl>
+      </section>
+
+      <section id="match" class="placard" aria-labelledby="h-match" hidden>
+        <p class="exhibit-no"><span class="no">3.3</span><span id="m-verdict" class="status"></span></p>
+        <h2 id="h-match">Fit</h2>
+        <p id="m-score" class="score"></p>
+        <div id="m-bar" class="bar" aria-hidden="true"><span></span></div>
+        <p id="m-rationale"></p>
+        <dl class="fields">
+          <div class="field"><dt>Matched skills</dt><dd id="m-matched" class="terms"></dd></div>
+          <div class="field"><dt>Missing required skills</dt><dd id="m-missing" class="terms"></dd></div>
+          <div class="field"><dt>Gaps</dt><dd><ul id="m-gaps"></ul></dd></div>
+        </dl>
+      </section>
+
+      <section id="letter" class="placard" aria-labelledby="h-letter" hidden>
+        <p class="exhibit-no"><span class="no">3.4</span></p>
+        <h2 id="h-letter">Cover letter draft</h2>
+        <div id="l-content" class="letter"></div>
+        <button type="button" id="copy" class="quiet">Copy</button>
+      </section>
+    </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wall">
+      <p class="exit-link"><a href="https://portfolio-ce1.pages.dev/">See the other two rooms</a></p>
+      <p class="colophon">Hosted on Cloudflare Workers. AI by Google Gemini.</p>
+    </div>
+  </footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

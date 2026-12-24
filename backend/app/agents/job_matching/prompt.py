@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 from collections.abc import Mapping, Sequence
 
-PROMPT_VERSION = "job-matching-v6"
+PROMPT_VERSION = "job-matching-v7"
 
 
 def single_line(value: str) -> str:
@@ -127,6 +127,9 @@ Rules:
   "does not have" or "lacks" only when supplied evidence explicitly
   establishes absence. Still identify unsupported requirements and explain
   why they matter to the match.
+- Refer to the candidate by name, as "the candidate", or as "they". Never
+  infer gender from a name or any other evidence, and do not use "he" or
+  "she".
 - "score" is the candidate's overall fit for this job on a 0-100 scale.
 - "verdict" must be one of the vocabulary values in the schema, and
   each *_match field must be "matched", "mismatched" or "unclear".
