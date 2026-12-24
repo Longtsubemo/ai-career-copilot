@@ -3,7 +3,7 @@
 import type { JobAnalysis, MatchResult } from "./contracts";
 
 export const ANALYSIS_PROMPT_VERSION = "job-analysis-v3";
-export const MATCHING_PROMPT_VERSION = "job-matching-v6";
+export const MATCHING_PROMPT_VERSION = "job-matching-v7";
 export const COVER_LETTER_PROMPT_VERSION = "cover-letter-v2";
 
 export interface JobEvidence {
@@ -190,6 +190,9 @@ Rules:
   "does not have" or "lacks" only when supplied evidence explicitly
   establishes absence. Still identify unsupported requirements and explain
   why they matter to the match.
+- Refer to the candidate by name, as "the candidate", or as "they". Never
+  infer gender from a name or any other evidence, and do not use "he" or
+  "she".
 - "score" is the candidate's overall fit for this job on a 0-100 scale.
 - "verdict" must be one of the vocabulary values in the schema, and
   each *_match field must be "matched", "mismatched" or "unclear".
