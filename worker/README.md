@@ -6,7 +6,7 @@ versioned prompts:
 
 1. **Job analysis** (`job-analysis-v3`): computed once per posting and cached in D1.
 2. **Matching** (`job-matching-v7`): scores the resume against the analysis.
-3. **Cover letter** (`cover-letter-v2`): drafted only from the resume, the analysis and the match.
+3. **Cover letter** (`cover-letter-v3`): drafted only from the resume, the analysis and the match.
 
 Results stream back as NDJSON, so the page shows each step as it finishes.
 

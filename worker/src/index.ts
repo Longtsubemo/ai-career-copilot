@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CoverLetter, JobAnalysis, MatchResult } from "./contracts";
+import { breakLetter, CoverLetter, JobAnalysis, MatchResult } from "./contracts";
 import { GeminiError, generateStructured, type GeminiConfig } from "./gemini";
 import { BOARDS, refreshBoard } from "./jobs";
 import {
@@ -116,7 +116,7 @@ async function run(request: Request, env: Env, ctx: ExecutionContext): Promise<R
           COVER_LETTER_SYSTEM,
           buildCoverLetterPrompt(job, analysis, name, input.resume, match),
         );
-        await send({ type: "cover_letter", cover_letter: letter });
+        await send({ type: "cover_letter", cover_letter: { ...letter, content: breakLetter(letter.content) } });
       } catch (err) {
         if (!(err instanceof GeminiError)) console.error(err);
         await send({ type: "error", message: err instanceof GeminiError ? err.message : "Something went wrong." });
