@@ -1,5 +1,7 @@
 # AI Career Copilot
 
+**[Try the live demo](https://career-copilot-demo.longtsu.workers.dev)**: match a resume to a real job posting in the browser, with no sign-up.
+
 AI Career Copilot is a local, single-user job-search workflow. It combines deterministic job discovery and vacancy checks with AI-assisted job analysis, resume matching, cover-letter drafting, and application tracking. It opens directly into one locally stored profile and does not require an account, password, sign-in, or logout.
 
 The project emphasizes traceable data flow: discovery only considers registered employer career pages and supported ATS posting URLs, validates evidence from the crawled page, and records agent runs and provider-operation quotas in PostgreSQL.

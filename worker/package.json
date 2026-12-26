@@ -9,7 +9,7 @@
     "fake-gemini": "node scripts/fake-gemini.mjs",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test test/html.test.ts test/gemini.test.ts test/prompts.test.ts"
+    "test": "node --experimental-strip-types --test test/html.test.ts test/gemini.test.ts test/prompts.test.ts test/contracts.test.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

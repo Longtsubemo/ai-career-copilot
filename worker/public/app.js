@@ -63,7 +63,11 @@ function show(event) {
     $("m-rationale").textContent = m.rationale;
     chips($("m-matched"), m.matched_skills);
     chips($("m-missing"), m.missing_required_skills);
-    $("m-gaps").replaceChildren(...m.gaps.map((g) => Object.assign(document.createElement("li"), { textContent: g })));
+    // The model often repeats the missing skills as gaps; list only what's new.
+    const missing = new Set(m.missing_required_skills.map((s) => s.toLowerCase()));
+    const gaps = m.gaps.filter((g) => !missing.has(g.toLowerCase()));
+    $("m-gaps").closest(".field").hidden = !gaps.length;
+    $("m-gaps").replaceChildren(...gaps.map((g) => Object.assign(document.createElement("li"), { textContent: g })));
     $("match").hidden = false;
     status.textContent = "Fit scored. Writing the cover letter…";
   } else if (event.type === "cover_letter") {
@@ -147,5 +151,9 @@ async function init() {
 jobSelect.addEventListener("change", () => { updateJobLink(); updateButton(); });
 runBtn.addEventListener("click", run);
 document.querySelectorAll(".sample").forEach((b) => b.addEventListener("click", () => { $("resume").value = SAMPLES[b.dataset.sample]; }));
-$("copy").addEventListener("click", () => navigator.clipboard.writeText($("l-content").textContent));
+$("copy").addEventListener("click", async () => {
+  const copied = await navigator.clipboard.writeText($("l-content").textContent).then(() => true, () => false);
+  $("copy").textContent = copied ? "Copied!" : "Couldn't copy";
+  setTimeout(() => { $("copy").textContent = "Copy"; }, 1500);
+});
 init().catch(() => { status.textContent = "Couldn't load the demo. Try reloading."; });

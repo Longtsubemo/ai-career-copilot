@@ -4,7 +4,7 @@ import type { JobAnalysis, MatchResult } from "./contracts";
 
 export const ANALYSIS_PROMPT_VERSION = "job-analysis-v3";
 export const MATCHING_PROMPT_VERSION = "job-matching-v7";
-export const COVER_LETTER_PROMPT_VERSION = "cover-letter-v2";
+export const COVER_LETTER_PROMPT_VERSION = "cover-letter-v3";
 
 export interface JobEvidence {
   title: string;
@@ -269,6 +269,8 @@ Rules:
   do not pad the letter with generic filler.
 - Keep the letter professional and natural: a greeting where
   appropriate, an opening, body paragraphs, a closing and a sign-off.
+- Put a blank line between the greeting, each paragraph and the sign-off,
+  and put the candidate's name on its own line under the sign-off.
 - "content" is the full cover letter text; "confidence" (0.0 to 1.0)
   reflects how well the letter is grounded in the supplied evidence.
 - Return only the JSON object; no prose, no markdown fences.

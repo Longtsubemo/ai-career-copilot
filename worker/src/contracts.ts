@@ -53,3 +53,9 @@ export const CoverLetter = z.strictObject({
   confidence: z.number().min(0).max(1).describe("How well the letter is grounded in the evidence."),
 });
 export type CoverLetter = z.infer<typeof CoverLetter>;
+
+/** The fallback models sometimes ignore the prompt and return the letter as one line: set off the greeting and sign-off. */
+export const breakLetter = (text: string) =>
+  text
+    .replace(/^(Dear [^,\n]{1,80},) +/, "$1\n\n")
+    .replace(/ +((?:Yours sincerely|Sincerely|Best regards|Kind regards|Regards|Respectfully),) +(\S[^\n]{0,80})$/, "\n\n$1\n$2");

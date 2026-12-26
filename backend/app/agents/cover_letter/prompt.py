@@ -24,7 +24,7 @@ from collections.abc import Mapping, Sequence
 from app.agents.job_matching.contract import MatchResult
 from app.agents.job_matching.prompt import single_line
 
-PROMPT_VERSION = "cover-letter-v2"
+PROMPT_VERSION = "cover-letter-v3"
 
 SYSTEM_INSTRUCTION = """\
 You are a professional cover letter writer. You receive two blocks of
@@ -59,6 +59,8 @@ Rules:
   do not pad the letter with generic filler.
 - Keep the letter professional and natural: a greeting where
   appropriate, an opening, body paragraphs, a closing and a sign-off.
+- Put a blank line between the greeting, each paragraph and the sign-off,
+  and put the candidate's name on its own line under the sign-off.
 - "content" is the full cover letter text; "confidence" (0.0 to 1.0)
   reflects how well the letter is grounded in the supplied evidence.
 - Return only the JSON object; no prose, no markdown fences.
